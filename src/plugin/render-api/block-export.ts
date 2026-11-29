@@ -1,4 +1,5 @@
 import { App } from "obsidian";
+import { Utils } from "../utils/utils";
 
 interface BlockExportOutput {
 	html: string;
@@ -125,7 +126,7 @@ export namespace BlockExport
 
 				const { html, css, variables } = result.value;
 				if (!styles.has(css.id)) styles.set(css.id, { text: css.text, variables });
-				target.innerHTML = html;
+				target.replaceChildren(Utils.parseHTMLFragment(html));
 				target.setAttribute("data-block-export", css.id);
 			}
 		}

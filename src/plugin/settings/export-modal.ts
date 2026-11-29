@@ -54,23 +54,10 @@ export class ExportModal extends Modal
 
 		if(!this.filePickerModalEl)
 		{
-			this.filePickerModalEl = this.containerEl.createDiv({ cls: 'modal' });
+			this.filePickerModalEl = this.containerEl.createDiv({ cls: 'modal webpage-html-export-picker-modal' });
 			this.containerEl.insertBefore(this.filePickerModalEl, this.modalEl);
-			this.filePickerModalEl.style.position = 'relative';
-			this.filePickerModalEl.style.zIndex = "1";
-			this.filePickerModalEl.style.width = "25em";
-			this.filePickerModalEl.style.padding = "0";
-			this.filePickerModalEl.style.margin = "10px";
-			this.filePickerModalEl.style.maxHeight = "80%";
-			this.filePickerModalEl.style.boxShadow = "0 0 7px 1px inset #00000060";
 			
-			const scrollArea = this.filePickerModalEl.createDiv({ cls: 'tree-scroll-area' });
-			scrollArea.style.height = "100%";
-			scrollArea.style.width = "100%";
-			scrollArea.style.overflowY = "auto";
-			scrollArea.style.overflowX = "hidden";
-			scrollArea.style.padding = "1em";
-			scrollArea.style.boxShadow = "0 0 7px 1px inset #00000060";
+			const scrollArea = this.filePickerModalEl.createDiv({ cls: 'tree-scroll-area webpage-html-export-picker-scroll-area' });
 
 			const paths = app.vault.getFiles().map(file => new Path(file.path));
 			this.filePicker = new FilePickerTree(paths, true, true);
@@ -100,8 +87,7 @@ export class ExportModal extends Modal
 				});
 			});
 
-			saveFiles.settingEl.style.border = "none";
-			saveFiles.settingEl.style.marginRight = "1em";
+			saveFiles.settingEl.addClass('webpage-html-export-picker-save-setting');
 		}
 
 
@@ -115,31 +101,11 @@ export class ExportModal extends Modal
 		{
 			// create red notice showing the update is available
 			const updateNotice = contentEl.createEl('strong', { text: `${i18n.updateAvailable}: ${HTMLExportPlugin.updateInfo.currentVersion} ⟶ ${HTMLExportPlugin.updateInfo.latestVersion}` });
-			updateNotice.setAttribute("style",
-				`margin-block-start: calc(var(--h3-size)/2);
-			background-color: var(--interactive-normal);
-			padding: 4px;
-			padding-left: 1em;
-			padding-right: 1em;
-			color: var(--color-red);
-			border-radius: 5px;
-			display: block;
-			width: fit-content;`)
+			updateNotice.addClass('webpage-html-export-update-notice');
 
 			// create normal block with update notes
 			const updateNotes = contentEl.createEl('div', { text: HTMLExportPlugin.updateInfo.updateNote });
-			updateNotes.setAttribute("style",
-				`margin-block-start: calc(var(--h3-size)/2);
-			background-color: var(--background-secondary-alt);
-			padding: 4px;
-			padding-left: 1em;
-			padding-right: 1em;
-			color: var(--text-normal);
-			font-size: var(--font-ui-smaller);
-			border-radius: 5px;
-			display: block;
-			width: fit-content;
-			white-space: pre-wrap;`)
+			updateNotes.addClass('webpage-html-export-update-notes');
 		}
 
 		const modeDescriptions = 
@@ -178,8 +144,8 @@ export class ExportModal extends Modal
 					this.open();
 				}
 				));
-		exportModeSetting.descEl.style.whiteSpace = "pre-wrap";
-		exportModeSetting.settingEl.style.paddingRight = "1em";
+		exportModeSetting.descEl.addClass('webpage-html-export-prewrap-desc');
+		exportModeSetting.settingEl.addClass('webpage-html-export-setting-padded-right');
 
 		
 
@@ -194,7 +160,7 @@ export class ExportModal extends Modal
 				const confirmModal = new Modal(app);
 				confirmModal.titleEl.setText(lang.purgeExport.confirmation);
 				let warning = confirmModal.contentEl.createEl('p', { text: lang.purgeExport.clearWarning });
-				warning.style.whiteSpace = "pre-wrap";
+				warning.addClass('webpage-html-export-prewrap-desc');
 				confirmModal.open();
 
 				new Setting(confirmModal.contentEl)
@@ -224,8 +190,7 @@ export class ExportModal extends Modal
 			if(exportButton) 
 			{
 				exportButton.setDisabled(disabled);
-				if (exportButton.disabled) exportButton.buttonEl.style.opacity = "0.5";
-				else exportButton.buttonEl.style.opacity = "1";
+				exportButton.buttonEl.toggleClass('webpage-html-export-button-disabled', exportButton.disabled);
 			}
 		}
 
@@ -273,7 +238,7 @@ export class ExportModal extends Modal
 			const lastExportName = index.oldWebsiteData.siteName;
 
 			exportDescription.setText(`${lang.currentSite.pathContainsSite}: "${lastExportName}"\n${lang.currentSite.fileCount}: ${lastExportFiles}\n${lang.currentSite.lastExported}: ${lastExportDate}`);
-			exportDescription.style.whiteSpace = "pre-wrap";
+			exportDescription.addClass('webpage-html-export-prewrap-desc');
 		}
 
 		const exportPathInput = createFileInput(contentEl, () => Settings.exportOptions.exportPath, (value) => Settings.exportOptions.exportPath = value,
@@ -301,7 +266,7 @@ export class ExportModal extends Modal
 
 		// add description of export at this path
 		const exportDescription = contentEl.createEl('div', { text: 'Loading site at path...', cls: 'setting-item-description'});
-		exportDescription.style.marginBottom = "1em";
+		exportDescription.addClass('webpage-html-export-description-margin-bottom');
 		onChanged(new Path(exportPathInput.textInput.getValue()));
 
 		this.filePickerModalEl.style.height = this.modalEl.clientHeight * 2 + "px";

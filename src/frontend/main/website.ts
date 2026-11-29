@@ -554,7 +554,7 @@ export class ObsidianWebsite {
 		this.loadingEl = document.createElement("div");
 		this.loadingEl.classList.add("loading-icon");
 		document.body.appendChild(this.loadingEl);
-		this.loadingEl.innerHTML = `<div></div><div></div><div></div><div></div>`;
+		for (let i = 0; i < 4; i++) this.loadingEl.appendChild(document.createElement("div"));
 	}
 
 	public get documentBounds(): Bounds {
